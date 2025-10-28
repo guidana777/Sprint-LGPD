@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ford</title>
+    <link href="css/reset.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <link href="css/form.css" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div>
+            <img src="img/logo-ford-256.png" width="150" class="logo" alt="Logo da Ford" />
+        </div>
+        <nav>
+            <ul>
+                <li>
+                    <a href="index.html">Home</a>
+                </li>
+                <li>
+                    <a href="lancamento.html">Lançamento</a>
+                </li>
+                <li>
+                    <a href="contato.html">Contato</a>
+                </li>
+            </ul>
+        </nav>
+
+    </header>
+    <main>
+        <section class="forms">
+            <figure>
+                <img src="img/xls 2.2 diesel.jpg" alt="Imagem de uma Ford Ranger XLS">
+            </figure>
+            <div>
+                <h2 class="titulo">Sobre Você</h2>
+                <form onsubmit="Post(event)">
+                    <input type="text" name="nome" placeholder="NOME DE USUÁRIO*" class="fordform" required aria-label="Nome de usuário">
+                    <input type="email" name="email" placeholder="E-MAIL*" class="fordform" required aria-label="E-mail">
+                    <input type="tel" name="telefone" placeholder="TELEFONE*" class="fordform" required aria-label="Telefone">
+                    <select name="tipo_contato" class="fordform" required aria-label="Tipo de contato">
+                        <option value="" selected disabled>TIPO DE CONTATO*</option>
+                        <option>Elogio</option>
+                        <option>Reclamação</option>
+                        <option>Solicitação</option>
+                    </select>
+                    <textarea name="mensagem" placeholder="MENSAGEM" class="fordform" rows="4" aria-label="Mensagem"></textarea>
+                    <p style="font-size: 0.8em; margin: 15px 0; text-align: left; color: #333;">
+                        Os dados serão mantidos em nossa base de dados, só enquanto for desejado por você. A qualquer momento, será possível editar ou remover tais dados. 
+                        <a href="https://www.ford.com.br/politica-de-privacidade/" target="_blank">Termos e Condições</a>
+
+                    </p>
+
+                    <div style="text-align: left; margin-bottom: 10px;">
+                        <input type="checkbox" id="termos-condicoes" name="termos" style="margin-right: 5px;">
+                        <label for="termos-condicoes">
+                            Sim. Li e concordo com os termos e condições.
+                        </label>
+                    </div>
+
+                    <div style="text-align: left; margin-bottom: 15px;">
+                        <input type="checkbox" id="novidades" name="novidades" style="margin-right: 5px;" disabled>
+                        <label for="novidades">
+                            Sim. Também quero receber descontos e novidades.
+                        </label>
+                    </div>
+                    <button type="submit" id="btn-enviar" disabled>Enviar</button>
+                </form>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <nav id="social">
+            <ul>
+                <li><span class="redesociais">Redes Sociais</span></li>
+                <li><a href="#" title="Facebook"><img src="img/facebook-50.png" alt="Ícone do Facebook"></a></li>
+                <li><a href="#" title="YouTube"><img src="img/youtube-squared-50.png" alt="Ícone do YouTube"></a></li>
+                <li><a href="#" title="Instagram"><img src="img/instagram-logo-50.png" alt="Ícone do Instagram"></a></li>
+            </ul>
+        </nav>
+        <div>
+            <img src="img/ford-96.png" width="70" alt="Logo Ford (rodapé)" />
+        </div>
+    </footer>
+    
+    <script src="js/form.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const termosCheckbox = document.getElementById('termos-condicoes');
+            const novidadesCheckbox = document.getElementById('novidades'); 
+            const enviarButton = document.getElementById('btn-enviar');
+
+            termosCheckbox.addEventListener('change', function() {
+                
+                if (this.checked) {
+                    enviarButton.disabled = false;
+                    novidadesCheckbox.disabled = false; 
+                } else {
+                    enviarButton.disabled = true;
+                    novidadesCheckbox.disabled = true;  
+                    
+                    novidadesCheckbox.checked = false; 
+                }
+            });
+        });
+    </script>
+</body>
+</html>
